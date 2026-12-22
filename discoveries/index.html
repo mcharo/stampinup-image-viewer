@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' data:">
+  <title>New discoveries · Stampin’ Up! Image Library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23193d36'/%3E%3Cpath d='M16 26V15m0 10L9 19m7 3 7-6' fill='none' stroke='white' stroke-width='2'/%3E%3Cellipse cx='16' cy='11' rx='7' ry='3' fill='white'/%3E%3Cellipse cx='16' cy='11' rx='3' ry='7' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root { --ink: #193d36; --muted: #586b64; --line: #dce2da; --accent: #20705a; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f8f9f5; color: var(--ink); font: 15px/1.4 system-ui, sans-serif; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select, label { cursor: pointer; }
+    button { border: 0; padding: 0; background: transparent; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    svg { display: block; flex-shrink: 0; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    nav, main { width: min(1360px, 92%); margin: auto; }
+    nav, .toolbar, .controls, .caption, .actions, .dialog-top, label { display: flex; align-items: center; }
+    nav { min-height: 72px; gap: 26px; font-weight: 550; font-size: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; font: bold 23px Georgia, serif; letter-spacing: -.6px; }
+    .brand svg { transform: rotate(-7deg); color: var(--accent); }
+    main { padding: 38px 0 64px; }
+    .toolbar { justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-bottom: 26px; }
+    h1 { margin: 0; font: normal clamp(36px, 4vw, 52px)/1.1 Georgia, serif; letter-spacing: -.045em; }
+    .stats, #found { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+    #download { color: var(--accent); font-weight: 550; margin-left: 10px; white-space: nowrap; }
+    .controls { gap: 12px; font-size: 14px; }
+    label { gap: 9px; margin-right: 10px; white-space: nowrap; }
+    input[type=checkbox] { appearance: none; margin: 0; width: 34px; padding: 3px; border-radius: 20px; background: #78857e; cursor: pointer; }
+    input[type=checkbox]::before { display: block; content: ""; background: white; width: 14px; height: 14px; border-radius: 50%; }
+    input:checked { background: var(--accent); }
+    input:checked::before { transform: translateX(14px); }
+    .search { position: relative; }
+    .search svg { position: absolute; left: 13px; top: 12px; color: var(--muted); pointer-events: none; }
+    input[type=search], select, .icon, .actions a {
+      height: 42px; padding: 0 12px; border: 1px solid #cfd8ce; border-radius: 9px; background: white;
+    }
+    input[type=search] { padding-left: 39px; width: 215px; }
+    select { padding-right: 6px; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(218px, 1fr)); gap: 20px; }
+    .card { overflow: hidden; background: white; border-radius: 13px; border: 1px solid var(--line); text-align: left; }
+    .card:hover { border-color: #81aa9d; box-shadow: 0 4px 15px #193d3610; }
+    .picture { display: grid; place-items: center; aspect-ratio: 1; padding: 6%; color: var(--muted); font-size: 14px; }
+    img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+    .caption { justify-content: space-between; padding: 13px 17px; border-top: 1px solid #eef1ed; font-weight: 600; letter-spacing: .04em; }
+    .caption svg { color: var(--muted); }
+    .count { margin: 0 10px 0 auto; color: var(--accent); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+    .card:hover .caption { color: var(--accent); background: #f5faf6; }
+    #error { color: #973623; }
+    #empty { text-align: center; padding: 60px 0; }
+    dialog { width: min(94vw, 584px); color: inherit; border: 0; padding: 20px; border-radius: 16px; }
+    dialog::backdrop { background: #0c231ed1; }
+    .dialog-top { justify-content: space-between; gap: 12px; }
+    h2 { margin: 0; font-size: 21px; }
+    .icon { display: grid; place-items: center; width: 42px; flex-shrink: 0; font-size: 22px; }
+    .icon:hover { background: #edf3ee; }
+    #detail { margin: 12px auto; max-width: min(512px, 54vh); padding: 0; }
+    #photos { display: flex; gap: 8px; overflow-x: auto; padding: 5px; }
+    #photos button {
+      flex: 0 0 66px; padding: 4px; border: 1px solid var(--line); border-radius: 8px;
+      font-size: 12px; font-weight: 550; color: var(--muted);
+    }
+    #photos button[aria-pressed=true] {
+      color: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+    }
+    #photos .picture { padding: 1px; margin-bottom: 3px; }
+    #photos img { width: 54px; height: 54px; }
+    dialog:has(#photos:not([hidden])) #detail { max-width: min(512px, 45vh); }
+    #name { margin: 12px 0; font-weight: 550; font-size: 14px; }
+    .actions { gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    .actions a { display: inline-flex; align-items: center; font-weight: 550; font-size: 14px; }
+    #original { margin-left: auto; }
+    #viewer { background: var(--ink); color: white; border-color: var(--ink); }
+    @media (max-width: 780px) {
+      nav { min-height: 60px; gap: 14px; font-size: 13px; }
+      .brand { font-size: 19px; gap: 7px; }
+      .brand svg { width: 30px; }
+      main { padding-top: 24px; }
+      #grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+      .caption { padding: 10px 12px; font-size: 14px; }
+      .toolbar { gap: 16px; margin-bottom: 18px; }
+      .controls { width: 100%; gap: 9px; flex-wrap: wrap; }
+      .search { flex: 1; min-width: 145px; }
+      input[type=search] { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      label { width: 100%; margin: 0 0 6px; }
+      dialog { padding: 14px; }
+      .actions { gap: 6px; }
+      .actions a { font-size: 13px; padding: 0 8px; }
+      .actions .icon { width: 34px; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav aria-label="Image library">
+    <span class="brand">
+      <svg width="38" height="42" viewBox="0 0 38 42" fill="none" stroke="currentColor" aria-hidden="true">
+        <rect x="2" y="2" width="34" height="38" rx="2" stroke-width="3.5" stroke-dasharray="3 2"/>
+        <rect x="6" y="6" width="26" height="30" rx="1"/>
+        <path d="M19 32V21m0 10c-1-6-4-7-8-7 1 5 5 6 8 7Zm0-3c1-5 4-6 8-6-1 4-4 6-8 6Z" stroke-width="1.5"/>
+        <g fill="currentColor" stroke="none">
+          <ellipse cx="19" cy="16" rx="3.4" ry="7"/><ellipse cx="19" cy="16" rx="7" ry="3.4"/>
+          <circle cx="19" cy="16" r="1.9" fill="white"/>
+        </g>
+      </svg>
+      Stampin’ Up!
+    </span>
+    <a href="../archive/index.html">Archive</a>
+    <a href="../index.html">Image viewer</a>
+  </nav>
+</header>
+<main>
+  <div class="toolbar">
+    <div>
+      <h1>New discoveries</h1>
+      <p class="stats">
+        <span id="summary" role="status">Loading images…</span>
+        <a id="download" download="discovered-ids.txt" hidden>Save IDs ↓</a>
+      </p>
+    </div>
+    <div class="controls">
+      <label title="Check this site for new results every 10 seconds"><input type="checkbox" id="watch">Live updates</label>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" id="search" placeholder="Find by ID or name" aria-label="Find by ID or name" autocomplete="off">
+      </div>
+      <select id="sort" aria-label="Sort results">
+        <option value="new">Newest first</option>
+        <option value="high">Highest ID</option>
+        <option value="low">Lowest ID</option>
+      </select>
+    </div>
+  </div>
+  <p role="alert" id="error" hidden></p>
+  <div id="grid"></div>
+  <p id="empty" hidden></p>
+</main>
+<template id="tile">
+  <button class="card" type="button" aria-haspopup="dialog">
+    <span class="picture"></span>
+    <span class="caption"><span></span>
+      <span class="count"></span>
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/>
+      </svg>
+    </span>
+  </button>
+</template>
+<dialog id="modal" aria-labelledby="id">
+  <div class="dialog-top">
+    <h2 id="id"></h2>
+    <button class="icon" id="close" aria-label="Close preview" autofocus>×</button>
+  </div>
+  <div class="picture" id="detail"></div>
+  <div id="photos" role="group" aria-label="Product images" hidden></div>
+  <p id="name"></p>
+  <p id="found"></p>
+  <div class="actions">
+    <button class="icon" id="prev" aria-label="Previous product">←</button>
+    <button class="icon" id="next" aria-label="Next product">→</button>
+    <a id="original" target="_blank" rel="noreferrer">Original ↗</a>
+    <a id="viewer" target="_blank" rel="noreferrer">Image viewer ↗</a>
+  </div>
+</dialog>
+<script>
+  const $ = id => document.getElementById(id);
+  const modal = $('modal'), watch = $('watch');
+  let products = {}, visible = [], current, selected = '', lastData, loading = false;
+  const formatTime = stamp => new Date(stamp).toLocaleString(undefined, {
+    month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
+  });
+
+  function showImage(box, id, lazy = false, suffix = '') {
+    const item = suffix ? products[id].variants[suffix] : products[id];
+    if (!item.preview) {
+      box.textContent = 'No thumbnail yet';
+      return;
+    }
+    const src = 'thumbs/' + id + suffix + '.thumb.webp';
+    if (box.firstElementChild?.getAttribute('src') === src) return;
+    const image = new Image();
+    image.alt = lazy ? '' : (products[id].name || 'Product ' + id) + (suffix ? ' ' + suffix : '');
+    if (lazy) image.loading = 'lazy';
+    image.onerror = () => {
+      if (box.contains(image)) box.textContent = 'Preview unavailable';
+    };
+    image.src = src;
+    box.replaceChildren(image);
+  }
+
+  // Some browsers fetch every lazy image when a filtered grid is rebuilt.
+  // Assign a thumbnail URL only when its card approaches the viewport.
+  const nearby = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      showImage(target.querySelector('.picture'), target.dataset.id, true);
+    }
+  }, {rootMargin: '360px'});
+
+  function selectImage(suffix) {
+    selected = suffix;
+    $('original').href = 'https://cdn.stampinup-media.com/images/default-source/product-image/' + current + suffix + '.jpg';
+    showImage($('detail'), current, false, suffix);
+    for (const button of $('photos').children) {
+      button.setAttribute('aria-pressed', String(button.dataset.suffix === suffix));
+    }
+  }
+
+  function preview(id, suffix = '') {
+    current = id;
+    $('id').textContent = 'Product ' + id;
+    $('name').textContent = products[id].name || '';
+    $('found').textContent = 'First spotted ' + formatTime(products[id].found);
+    $('viewer').href = '../index.html?id=' + id;
+    $('prev').hidden = $('next').hidden = visible.length < 2;
+    const variants = products[id].variants || {};
+    const strip = $('photos');
+    const keys = Object.keys(variants).sort();
+    strip.hidden = !keys.length;
+    const version = id + JSON.stringify(variants) + products[id].preview;
+    if (strip.dataset.version !== version) {
+      strip.dataset.version = version;
+      strip.replaceChildren();
+      if (keys.length) {
+        for (const key of ['', ...keys]) {
+          const button = document.createElement('button');
+          const box = document.createElement('span');
+          box.className = 'picture';
+          button.dataset.suffix = key;
+          button.append(box, key || 'Main');
+          button.onclick = () => selectImage(key);
+          showImage(box, id, true, key);
+          strip.append(button);
+        }
+      }
+    }
+    selectImage(variants[suffix] ? suffix : '');
+    if (!modal.open) modal.showModal();
+  }
+
+  function render() {
+    const query = $('search').value.trim().toLowerCase();
+    const sort = $('sort').value;
+    const ids = Object.keys(products);
+    visible = ids.filter(id => id.includes(query) || products[id].name?.toLowerCase().includes(query));
+    visible.sort((a, b) => {
+      if (sort === 'low') return a - b;
+      if (sort === 'high') return b - a;
+      return products[b].found.localeCompare(products[a].found) || b - a;
+    });
+
+    const latest = ids.reduce((time, id) => products[id].found > time ? products[id].found : time, '');
+    const count = query ? visible.length + ' of ' + ids.length : ids.length;
+    const imageCount = visible.reduce((sum, id) => sum + 1 + Object.keys(products[id].variants || {}).length, 0);
+    $('summary').textContent = count + (ids.length === 1 ? ' product' : ' products') +
+      (imageCount > visible.length ? ' · ' + imageCount + ' images' : '') +
+      (latest ? ' · Last find ' + formatTime(latest) : '');
+    $('download').hidden = visible.length === 0;
+    $('download').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(visible.join('\n') + '\n');
+    $('empty').hidden = visible.length > 0;
+    $('empty').textContent = query ? 'No matching products.' : 'No discoveries yet.';
+    const grid = $('grid');
+    const cards = new Map([...grid.children].map(card => [card.dataset.id, card]));
+    nearby?.disconnect();
+    const results = visible.map(id => {
+      const card = cards.get(id) || $('tile').content.firstElementChild.cloneNode(true);
+      card.dataset.id = id;
+      card.title = products[id].name || 'Preview product ' + id;
+      card.querySelector('.caption span').textContent = id;
+      const extras = Object.keys(products[id].variants || {}).length;
+      card.querySelector('.count').textContent = extras ? (extras + 1) + ' images' : '';
+      const picture = card.querySelector('.picture');
+      if (nearby && products[id].preview && !picture.firstElementChild) nearby.observe(card);
+      else showImage(picture, id, true);
+      card.onclick = () => preview(id);
+      return card;
+    });
+    const focused = document.activeElement;
+    grid.replaceChildren(...results);
+    if (grid.contains(focused)) focused.focus({preventScroll: true});
+    if (modal.open && products[current]) preview(current, selected);
+  }
+
+  async function refresh() {
+    if (loading) return;
+    loading = true;
+    try {
+      const response = await fetch('products.json', {cache: 'no-cache'});
+      if (!response.ok) throw Error(response.status);
+      const data = await response.text();
+      $('error').hidden = true;
+      if (data === lastData) return;
+      products = JSON.parse(data);
+      render();
+      lastData = data;
+    } catch {
+      if (!lastData) $('summary').textContent = 'Images unavailable';
+      $('error').hidden = false;
+      $('error').textContent = location.protocol === 'file:'
+        ? 'Serve the repository with python3 -m http.server and open http://localhost:8000/discoveries/.'
+        : 'Could not update the gallery. Reload to try again.';
+    } finally {
+      loading = false;
+    }
+  }
+
+  function step(delta) {
+    preview(visible[(visible.indexOf(current) + delta + visible.length) % visible.length]);
+  }
+  $('next').onclick = () => step(1);
+  $('prev').onclick = () => step(-1);
+  $('close').onclick = () => modal.close();
+  modal.onclick = event => {
+    const bounds = modal.getBoundingClientRect();
+    if (event.target === modal && (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom)) modal.close();
+  };
+  modal.onkeydown = event => {
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+  };
+  $('search').oninput = $('sort').onchange = render;
+  watch.checked = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  function checkForUpdates() {
+    if (watch.checked && !document.hidden) refresh();
+  }
+  watch.onchange = document.onvisibilitychange = checkForUpdates;
+  setInterval(checkForUpdates, 10000);
+  refresh();
+</script>
+</body>
+</html>
